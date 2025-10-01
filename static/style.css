@@ -1,0 +1,225 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #f0f2f5;
+    height: 100vh;
+}
+
+#chat-container {
+    max-width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    position: relative;
+}
+
+#chat-header {
+    background: #128C7E;
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#online-status {
+    font-size: 0.8em;
+    opacity: 0.8;
+}
+
+#typing-indicator {
+    position: absolute;
+    bottom: 70px;
+    left: 0;
+    right: 0;
+    padding: 5px 15px;
+    color: #666;
+    font-style: italic;
+    font-size: 0.9em;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+#messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    background: #e5ddd5;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAYdEVYdFNvZnR3YXJlAHBhaW50Lm5ldCA0LjEuNv1OCegAAAHASURBVDhPY/j//z8DDDx69GgDED8G4g8gDBX+jw2DxEBqgHpYoEwMAFIwHyj5Gah4MxBPB2JvIGaHSpEGQIo0gZqnAfFOIH4IxD+B+O///3CBQGC08QlJGDk4OO4CDYyBSuMG////ZwdiX6DEAiB+CcT/0DBUCgP8+/ePA4jNgBqWAfFPqDgKBhlGDEAXhGmsAOrfBHUSVA4FYAgCFZsC8Qsg/oXDwP9QsQwgDgDiTiD+DBXHA0CKgE7cA8QmUCHc4B8QG4EUoQcRFgByJtTr/4F4K5DtBhXCAE+BuA6IRYF4DhCDwoUPKg4SQPX6BiAWBuJcIP4FVQ8DQPX/gfg4EOcDsQgQd0PlkAFQ0W8gvgLEi4BYCIjTgPgTVA0KgCr+AsS3gXg9EMsAcQIQP4fKYwKQJCD4DMTPgHgTEKsBsRsQnwLi31Dl6ACk8AcQPwDiA0C8A4hVgFgDiNuA+BxQ7XeoUmwAqOgdEN8DKtoFxPJArADEoUC8FIifAPEfqDQEYLMZpAAk+ByIdwGxHxDzArEWEIcB8QYg/gDE36FKsAOQQSBnfwHiI0AcBsTCQCwBxBFAvA2IbwHxR6gSogAAQjGGrYh8XE0AAAAASUVORK5CYII=');
+}
+
+.message-container {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.message {
+    max-width: 75%;
+    padding: 8px 12px;
+    border-radius: 15px;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.message.received {
+    background: #fff;
+    margin-right: auto;
+    border-top-left-radius: 5px;
+}
+
+.message.sent {
+    background: #dcf8c6;
+    margin-left: auto;
+    border-top-right-radius: 5px;
+}
+
+.message.system {
+    background: rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 5px 10px;
+    border-radius: 15px;
+    margin: 10px auto;
+    font-size: 0.9em;
+    color: #666;
+    max-width: 70%;
+}
+
+.message-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+    font-size: 0.7em;
+    color: #999;
+}
+
+.message-time {
+    margin-right: 4px;
+}
+
+.message-status {
+    display: inline-block;
+}
+
+.tick {
+    display: inline-block;
+    margin-left: 2px;
+    color: #999;
+}
+
+.tick.delivered {
+    color: #999;
+}
+
+.tick.read {
+    color: #4FC3F7;
+}
+
+#input-area {
+    padding: 10px;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: sticky;
+    bottom: 0;
+    border-top: 1px solid #ddd;
+}
+
+#message-input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    font-size: 1rem;
+    outline: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+#emoji-button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0 5px;
+    color: #666;
+}
+
+#send-button {
+    background: #128C7E;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#send-button:hover {
+    background: #075E54;
+}
+
+#send-button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    #chat-container {
+        height: 100vh;
+        width: 100vw;
+    }
+
+    .message {
+        max-width: 85%;
+    }
+
+    #input-area {
+        padding: 8px;
+    }
+}
+#install-prompt {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.install-btn {
+    background: #008069;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.dismiss-btn {
+    background: #f1f1f1;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* Add these styles for iOS status bar */
+@supports (padding-top: env(safe-area-inset-top)) {
+    #chat-container {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
